@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-skin="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山城图鉴 · 重庆景点与美食发现</title>
+<meta name="description" content="山城图鉴 —— 18 条精选重庆景点与美食，支持分类筛选、关键词检索、智能排序与一键加入行程。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf3f22'/%3E%3Cpath d='M4 25l7-11 4.5 6L19 14l9 11z' fill='%23fff' opacity='.92'/%3E%3Ccircle cx='23.5' cy='9.5' r='3.4' fill='%23ffd97a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#grid">跳到景点列表</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#main">
+      <span class="logo-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 32 32"><path d="M4 25l7-11 4.5 6L19 14l9 11z" fill="currentColor" opacity=".95"/><circle cx="23.5" cy="9.5" r="3.6" fill="currentColor" opacity=".55"/></svg>
+      </span>
+      <span class="logo-txt"><b>山城图鉴</b><small>DISCOVER · 景点与美食</small></span>
+    </a>
+    <nav class="topnav" aria-label="模块内导航">
+      <a href="#grid">全部条目</a>
+      <a href="#stats">数据速览</a>
+    </nav>
+    <nav class="module-nav" aria-label="模块切换">
+      <span class="mn-label">模块</span>
+      <a class="mn-link" href="../../index.html">首页</a>
+      <a class="mn-link is-current" href="../discover/index.html" data-mod="discover" aria-current="page">图鉴</a>
+      <a class="mn-link" href="../planner/index.html" data-mod="planner">规划</a>
+      <a class="mn-link" href="../interact/index.html" data-mod="interact">互动</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="skinBtn" title="切换深色模式" aria-label="切换深色模式">◐</button>
+      <button class="btn btn-primary btn-sm" id="btnTrip">
+        我的行程 <span class="count-badge" id="tripCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 模块头 -->
+<section class="mhead">
+  <div class="wrap">
+    <p class="crumb"><span>01</span> 山城图鉴 · 去哪儿 <code>modules/discover/</code></p>
+    <h1>先看看，<br>重庆有什么好玩的</h1>
+    <p class="lead">
+      从洪崖洞的夜，到老城的闲逛，再到一碗小面的清晨。
+      <em>19 条精选</em>，门票、时长、最佳时段、避坑提示全写清楚 —— 免得你白跑一趟。
+    </p>
+
+    <ul class="stat-row" id="stats">
+      <li><b id="sSpots">13</b><span>精选景点</span></li>
+      <li><b id="sFoods">6</b><span>必吃美食</span></li>
+      <li><b id="sFree">7</b><span>免费开放</span></li>
+      <li><b id="sFav">0</b><span>我的收藏</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 工具条 -->
+<section class="toolbar-section" aria-label="筛选工具">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="s-ico" aria-hidden="true">⌕</span>
+        <input type="search" id="qInput" placeholder="搜索景点、美食、区域或关键词…" aria-label="搜索条目">
+        <kbd>Ctrl</kbd><kbd>K</kbd>
+      </div>
+
+      <div class="chips" id="chipCat" role="group" aria-label="按类型筛选">
+        <button class="chip is-on" data-cat="全部">全部</button>
+        <button class="chip" data-cat="网红打卡">网红打卡</button>
+        <button class="chip" data-cat="人文历史">人文历史</button>
+        <button class="chip" data-cat="自然风光">自然风光</button>
+        <button class="chip" data-cat="城市地标">城市地标</button>
+        <button class="chip" data-cat="美食">美食</button>
+      </div>
+
+      <button class="chip fav-only" id="btnFavOnly" aria-pressed="false" title="只看收藏的内容">
+        ★ 我的收藏 <b class="fav-count" id="favCount">0</b>
+      </button>
+
+      <div class="tool-right">
+        <label class="select-box">
+          <span>区域</span>
+          <select id="selDistrict" aria-label="按区域筛选">
+            <option value="全部">全部区域</option>
+            <option value="渝中区">渝中区</option>
+            <option value="沙坪坝区">沙坪坝区</option>
+            <option value="南岸区">南岸区</option>
+            <option value="武隆区">武隆区</option>
+            <option value="大足区">大足区</option>
+            <option value="全市">全市</option>
+          </select>
+        </label>
+        <label class="select-box">
+          <span>排序</span>
+          <select id="selSort" aria-label="排序方式">
+            <option value="hot">按热度</option>
+            <option value="rating">按评分</option>
+            <option value="price">按门票价格</option>
+            <option value="name">按名称</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p class="result-line" id="resultLine" role="status" aria-live="polite">
+      共 <b>18</b> 条结果
+    </p>
+  </div>
+</section>
+
+<!-- 卡片网格 -->
+<section class="grid-section" id="grid">
+  <div class="wrap">
+    <div class="card-grid" id="cardGrid"></div>
+
+    <div class="empty" id="emptyState" hidden>
+      <p class="empty-emoji" aria-hidden="true">🗺️</p>
+      <h2>没有找到匹配的条目</h2>
+      <p>试试换个关键词，或把筛选条件放宽一些。</p>
+      <button class="btn btn-primary" id="btnReset">重置全部筛选</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="mfoot">
+  <div class="wrap foot-in">
+    <p><b>山城图鉴</b> · Discover</p>
+    <p class="foot-note">本模块为独立静态程序，可脱离主控页单独部署与访问。</p>
+    <p class="foot-note">路径：<code>modules/discover/index.html</code> · 数据仅供演示参考</p>
+  </div>
+</footer>
+
+<!-- 详情对话框 -->
+<dialog class="modal" id="detailDialog" aria-labelledby="dlgTitle">
+  <div class="modal-in">
+    <header class="modal-hd">
+      <span class="cat-tag" id="dlgCat">分类</span>
+      <button class="modal-close" id="dlgClose" aria-label="关闭对话框">✕</button>
+    </header>
+
+    <div class="dlg-media" id="dlgMedia"></div>
+
+    <h2 id="dlgTitle">条目标题</h2>
+    <p class="dlg-sub" id="dlgSub"></p>
+    <p class="dlg-desc" id="dlgDesc"></p>
+
+    <dl class="dlg-meta">
+      <div><dt>门票</dt><dd id="dlgPrice">—</dd></div>
+      <div><dt>建议时长</dt><dd id="dlgHours">—</dd></div>
+      <div><dt>最佳时段</dt><dd id="dlgBest">—</dd></div>
+      <div><dt>区域</dt><dd id="dlgDistrict">—</dd></div>
+      <div><dt>推荐指数</dt><dd id="dlgRating">—</dd></div>
+      <div><dt>适宜季节</dt><dd id="dlgSeason">—</dd></div>
+    </dl>
+
+    <div class="dlg-block">
+      <h3>交通指南</h3>
+      <p id="dlgTransport"></p>
+    </div>
+
+    <div class="dlg-block dlg-tip">
+      <h3>避坑小贴士</h3>
+      <p id="dlgTip"></p>
+    </div>
+
+    <footer class="modal-ft">
+      <button class="btn btn-ghost" id="dlgFav">☆ 收藏</button>
+      <button class="btn btn-primary" id="dlgAdd">＋ 加入行程</button>
+      <button class="btn btn-ghost" id="dlgClose2">关闭</button>
+    </footer>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

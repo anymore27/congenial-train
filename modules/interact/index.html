@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-skin="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山城互动 · 问答 · 方言 · 打卡 · 数据</title>
+<meta name="description" content="山城互动 —— 重庆知识问答闯关、方言词典、打卡集章与旅游数据可视化看板。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d8a6e'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' fill='white' text-anchor='middle'%3E游%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#quiz">跳到问答</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#main">
+      <span class="logo-badge" aria-hidden="true">游</span>
+      <span class="logo-txt"><b>山城互动</b><small>INTERACT · 问答 · 方言 · 打卡</small></span>
+    </a>
+    <nav class="topnav" aria-label="模块内导航">
+      <a href="#quiz">知识问答</a>
+      <a href="#stamps">打卡集章</a>
+      <a href="#dialect">方言词典</a>
+      <a href="#data">数据看板</a>
+    </nav>
+    <nav class="module-nav" aria-label="模块切换">
+      <span class="mn-label">模块</span>
+      <a class="mn-link" href="../../index.html">首页</a>
+      <a class="mn-link" href="../discover/index.html" data-mod="discover">图鉴</a>
+      <a class="mn-link" href="../planner/index.html" data-mod="planner">规划</a>
+      <a class="mn-link is-current" href="../interact/index.html" data-mod="interact" aria-current="page">互动</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="skinBtn" title="切换深色模式" aria-label="切换深色模式">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 模块头 -->
+<section class="mhead">
+  <div class="wrap">
+    <p class="crumb"><span>03</span> 山城互动 · 玩出花样 <code>modules/interact/</code></p>
+    <h1>出发前，<br>先跟重庆热热身</h1>
+    <p class="lead">
+      做几道题摸摸底，学两句重庆话不怯场，去过的景点盖个章。
+      哪个月来最舒服，<em>也有答案</em>。
+    </p>
+
+    <ul class="stat-row" id="stats">
+      <li><b id="sQuiz">未挑战</b><span>问答最佳成绩</span></li>
+      <li><b id="sStamps">0 / 12</b><span>已打卡景点</span></li>
+      <li><b id="sTitle">山城新手</b><span>当前称号</span></li>
+      <li><b id="sWords">12</b><span>方言词条</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 知识问答 ==================== -->
+<section class="quiz-section" id="quiz">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Quiz</p>
+      <h2>重庆知识闯关</h2>
+      <p class="section-desc">10 道题，看看你对这座城了解多少。答错没关系，每题都有解析。</p>
+    </header>
+
+    <!-- 未开始 -->
+    <div class="quiz-panel" id="quizStart">
+      <div class="quiz-hero">
+        <span class="quiz-emoji" aria-hidden="true">🏮</span>
+        <h3>准备好了吗？</h3>
+        <p>10 道题 · 无时间限制 · 答完立即结算称号</p>
+        <button class="btn btn-primary btn-lg" id="btnStartQuiz">开始挑战</button>
+        <p class="quiz-best">历史最佳：<b id="bestScore">—</b></p>
+      </div>
+    </div>
+
+    <!-- 答题中 -->
+    <div class="quiz-panel" id="quizPlay" hidden>
+      <div class="quiz-progress">
+        <div class="qp-track"><i id="qpBar" style="--w:10%"></i></div>
+        <div class="qp-meta">
+          <span>第 <b id="qIndex">1</b> / 10 题</span>
+          <span>当前得分 <b id="qScore">0</b></span>
+        </div>
+      </div>
+
+      <h3 class="q-text" id="qText">题目内容</h3>
+
+      <div class="q-options" id="qOptions" role="group" aria-label="选项"></div>
+
+      <div class="q-explain" id="qExplain" hidden>
+        <p class="qe-result" id="qeResult"></p>
+        <p class="qe-body" id="qeBody"></p>
+      </div>
+
+      <div class="q-actions">
+        <button class="btn btn-primary" id="btnNext" disabled>下一题</button>
+        <button class="btn btn-ghost" id="btnQuit">放弃挑战</button>
+      </div>
+    </div>
+
+    <!-- 结算 -->
+    <div class="quiz-panel" id="quizEnd" hidden>
+      <div class="quiz-hero">
+        <span class="quiz-emoji" id="endEmoji" aria-hidden="true">🏆</span>
+        <h3 id="endTitle">闯关完成！</h3>
+        <p class="end-score">你答对了 <b id="endCorrect">0</b> / 10 题，得分 <b id="endScore">0</b></p>
+        <p class="end-rank" id="endRank"></p>
+        <div class="end-actions">
+          <button class="btn btn-primary" id="btnRetry">再来一次</button>
+          <button class="btn btn-ghost" id="btnReview">查看错题解析</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 打卡集章 ==================== -->
+<section class="stamps-section" id="stamps">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Check-in</p>
+      <h2>打卡集章</h2>
+      <p class="section-desc">去过的景点点一下盖章，集齐一定数量解锁称号。打卡记录保存在本地。</p>
+    </header>
+
+    <div class="stamp-progress">
+      <div class="sp-info">
+        <span class="sp-now" id="spTitle">山城新手</span>
+        <span class="sp-count" id="spCount">已打卡 0 / 12</span>
+      </div>
+      <div class="sp-track"><i id="spBar" style="--w:0%"></i></div>
+      <ul class="sp-milestones">
+        <li data-n="3"><b>3</b><span>山城熟客</span></li>
+        <li data-n="7"><b>7</b><span>山城通</span></li>
+        <li data-n="12"><b>12</b><span>老重庆</span></li>
+      </ul>
+    </div>
+
+    <div class="stamp-grid" id="stampGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== 方言词典 ==================== -->
+<section class="dialect-section" id="dialect">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Dialect</p>
+      <h2>重庆话速成词典</h2>
+      <p class="section-desc">学会这 12 句，跟本地人聊天不冷场。点开词条看用法与场景。</p>
+    </header>
+
+    <div class="dialect-tools">
+      <div class="search-box">
+        <span class="s-ico" aria-hidden="true">⌕</span>
+        <input type="search" id="dInput" placeholder="搜索方言词条或释义…" aria-label="搜索方言">
+      </div>
+      <p class="d-count" id="dCount" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="dialect-grid" id="dialectGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== 数据看板 ==================== -->
+<section class="data-section" id="data">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Insights</p>
+      <h2>什么时候来重庆最合适？</h2>
+      <p class="section-desc">基于月均气温与客流指数的可视化分析，帮你避开人潮与高温。</p>
+    </header>
+
+    <div class="data-grid">
+      <section class="data-card">
+        <header class="dc-hd">
+          <h3>月均气温（℃）</h3>
+          <span class="dc-chip">12 个月</span>
+        </header>
+        <canvas id="tempChart" width="760" height="320" role="img" aria-label="重庆月均气温折线图"></canvas>
+        <p class="dc-note">夏季 7–8 月均温超 30℃，是全国著名的"火炉"时段。</p>
+      </section>
+
+      <section class="data-card">
+        <header class="dc-hd">
+          <h3>客流指数</h3>
+          <span class="dc-chip">相对值</span>
+        </header>
+        <canvas id="flowChart" width="760" height="320" role="img" aria-label="重庆月度客流指数柱状图"></canvas>
+        <p class="dc-note">五一、国庆与暑假是客流高峰，4 月与 11 月最清静。</p>
+      </section>
+    </div>
+
+    <div class="advice" id="advice">
+      <span class="advice-ico" aria-hidden="true">💡</span>
+      <div>
+        <h3>最佳出行建议</h3>
+        <p id="adviceText">
+          综合气温、客流与风景：<b>3–5 月</b>与<b>9–11 月</b>是重庆最舒适的旅行季节 ——
+          气温适中、能见度高、山城雾气少，夜景也最为通透。
+          若想避开人潮，<b>4 月</b>与<b>11 月</b>是性价比最高的时段；
+          尽量避开 7–8 月的极端高温与节假日客流高峰。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="mfoot">
+  <div class="wrap foot-in">
+    <p><b>山城互动</b> · Interact</p>
+    <p class="foot-note">本模块为独立静态程序，可脱离主控页单独部署与访问。</p>
+    <p class="foot-note">路径：<code>modules/interact/index.html</code> · 气象与客流数据为演示用示例值</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
